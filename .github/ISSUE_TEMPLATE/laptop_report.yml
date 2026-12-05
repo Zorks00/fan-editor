@@ -1,0 +1,33 @@
+name: My laptop
+description: Tell us whether Fan Editor works on your laptop (helps us support more models)
+labels: [laptop-report]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model
+      placeholder: e.g. ASUS TUF Gaming F15 FX507ZC4
+    validations:
+      required: true
+  - type: dropdown
+    id: works
+    attributes:
+      label: How well does it work?
+      options:
+        - Everything works
+        - Some things work
+        - Nothing works
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What works and what doesn't?
+  - type: textarea
+    id: probe
+    attributes:
+      label: Hardware report
+      description: Run `fanedit probe --json hardware-report.json` and attach the file or paste it here. It only reads.
+      render: json
+    validations:
+      required: true

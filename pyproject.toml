@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fan-editor"
+version = "0.1.0.dev0"
+description = "Fan curves, CPU/GPU power limits, battery limit and keyboard lighting for ASUS TUF laptops"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Zorks00" }]
+keywords = ["asus", "tuf", "fan", "fan-curve", "laptop", "linux", "power"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+]
+dependencies = ["dbus-fast>=2.0"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]  # Widgets, DBus, Network: no QML/WebEngine
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+fanedit = "faneditor.cli.main:main"
+faneditord = "faneditor.daemon.main:main"
+
+[project.gui-scripts]
+fan-editor = "faneditor.gui.app:main"
+
+[project.urls]
+Homepage = "https://github.com/Zorks00/fan-editor"
+Issues = "https://github.com/Zorks00/fan-editor/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+faneditor = ["gui/icons/*.svg", "gui/fonts/*.ttf", "gui/fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

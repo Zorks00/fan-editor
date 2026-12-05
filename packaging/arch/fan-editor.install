@@ -1,0 +1,14 @@
+# Start the service on install, restart it on upgrade, stop it on removal.
+post_install() {
+    systemctl daemon-reload
+    systemctl enable --now faneditord.service
+}
+
+post_upgrade() {
+    systemctl daemon-reload
+    systemctl try-restart faneditord.service
+}
+
+pre_remove() {
+    systemctl disable --now faneditord.service
+}

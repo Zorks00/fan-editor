@@ -1,0 +1,212 @@
+.TH FANEDIT 1 "December 2026" "Fan Editor 0.1" "User Commands"
+.SH NAME
+fanedit \- fan curves, power limits, battery limit and keyboard lighting for ASUS TUF laptops
+.SH SYNOPSIS
+.B fanedit
+.RB [ \-\-no\-color ]
+.RI [ command " [" options ]]
+.SH DESCRIPTION
+.B fanedit
+controls Fan Editor from the terminal. Everything the desktop app can do is available here,
+so it also works over SSH and without a desktop. The background service
+.BR faneditord (8)
+does the actual work; changes are checked against the laptop's limits before they are applied.
+.PP
+Run
+.B fanedit
+without a command to see the status. Run
+.B fanedit guide
+for a short how-to. Press Tab to complete commands, options and profile names.
+.PP
+Commands that edit a profile change the
+.B active
+profile unless
+.BI \-\-profile " NAME"
+(or
+.BI \-p " NAME"\fR)
+is given. Editing the active profile applies the change at once.
+.SH COMMANDS
+.SS Status
+.TP
+.B status \fR[\fB\-\-watch\fR] [\fB\-\-json\fR]
+Profile, power mode, CPU and GPU temperature, fan speed and power, limits and battery.
+.B \-\-watch
+refreshes every 2 seconds;
+.B \-\-json
+prints everything for scripts.
+.TP
+.B probe \fR[\fB\-\-json \fIFILE\fR]
+What this laptop supports. Read-only; works without the service. Attach its output to bug
+reports.
+.SS Profiles
+.TP
+.B profile list \fR[\fB\-\-names\fR]
+List profiles; * marks the active one.
+.TP
+.BI "profile set " NAME
+Switch to a profile.
+.TP
+.BI "profile show " \fR[\fINAME\fR]
+Show what a profile sets.
+.TP
+.BI "profile new " NAME " \fR[\fB\-\-from \fISOURCE\fR]"
+Create a profile, optionally as a copy.
+.TP
+.BI "profile rename " "OLD NEW"
+.TQ
+.BI "profile delete " NAME
+.TQ
+.BI "profile restore " NAME
+Put Silent, Balanced or Gaming back to their original settings.
+.TP
+.BI "profile export " "NAME \fR[\fIFILE\fR]"
+.TQ
+.BI "profile import " "FILE \fR[\fB\-\-name \fINAME\fR]"
+Share profiles as JSON files.
+.SS Fans
+.TP
+.B fan show \fR[\fBcpu\fR|\fBgpu\fR]
+.TP
+.BI "fan set cpu\fR|\fBgpu\fR|\fBboth " CURVE
+.I CURVE
+is up to 8 comma-separated
+.IB temperature : percent
+points, for example
+.BR 45:0,60:30,75:60,85:90 .
+Fewer than 8 points are allowed; the last point repeats.
+.TP
+.B fan firmware cpu\fR|\fBgpu\fR|\fBboth
+Use the laptop's own curve for that fan.
+.SS Power
+.TP
+.B power show
+Current limits, the allowed ranges and the factory defaults.
+.TP
+.B power set \fR[\fB\-\-pl1 \fIW\fR] [\fB\-\-pl2 \fIW\fR] [\fB\-\-pl3 \fIW\fR] [\fB\-\-boost \fIW\fR] [\fB\-\-temp\-target \fIC\fR] [\fB\-\-mode \fIMODE\fR] [\fB\-\-overdrive on\fR|\fBoff\fR|\fBkeep\fR]
+CPU sustained, short-boost and fast-boost power; GPU Dynamic Boost and temperature target;
+power mode
+.RB ( quiet ,
+.BR balanced ,
+.BR performance ).
+Any value may be
+.B default
+for the factory value.
+.B \-\-overdrive
+turns the screen's overdrive (less motion blur) on or off with the profile;
+.B keep
+leaves it alone.
+.SS Graphics
+.TP
+.B gpu \fR[\fBeco\fR|\fBstandard\fR|\fBultimate\fR]
+Show or switch the graphics mode.
+.B eco
+turns the NVIDIA GPU off (programs using it must be closed first);
+.B standard
+uses both GPUs;
+.B ultimate
+uses only the NVIDIA GPU and takes effect after a restart. Only laptops whose firmware lets
+Linux switch show these choices; on others the mode can be changed in the BIOS setup or on
+Windows.
+.SS Screen
+.TP
+.B screen \fR[\fIHZ\fR|\fBmax\fR|\fBbattery\fR]
+Show or set the built-in screen's refresh rate (GNOME, KDE or X11). The desktop app can switch
+to 60 Hz on battery and back to the highest rate on the charger by itself.
+.SS Battery, keyboard and switching
+.TP
+.BI "battery " \fR[\fIPERCENT\fR]
+Show or set the charge limit (20\-100). Global, not part of a profile.
+.TP
+.B keyboard \fR[\fB\-\-color \fIRRGGBB\fR] [\fB\-\-mode \fIMODE\fR] [\fB\-\-speed \fISPEED\fR] [\fB\-\-brightness \fI0\-3\fR] [\fB\-\-off\fR]
+Lighting saved in a profile. Modes: static, breathing, color_cycle, strobe. Speeds: slow,
+medium, fast.
+.B \-\-off
+makes the profile leave the keyboard alone.
+.TP
+.B auto \fR[\fBon\fR|\fBoff\fR] [\fB\-\-ac \fIPROFILE\fR] [\fB\-\-battery \fIPROFILE\fR]
+Switch profile when the charger is plugged in or unplugged.
+.TP
+.B fnkey \fR[\fBon\fR|\fBoff\fR] [\fB\-\-map \fIMODE\fB=\fIPROFILE\fR ...]
+Let Fn+F5 (and the desktop's power menu) switch to the profile linked to each power mode.
+.SS Other programs and safety
+.TP
+.B service status\fR|\fBstop\fR|\fBstart asusd\fR|\fBnbfc
+Stop or restart a program that fights Fan Editor. Stopping masks the service so nothing
+starts it again;
+.B start
+undoes that. No password is needed at the laptop itself.
+.TP
+.B reset
+Hand the fans back to the firmware curves and the power limits back to their defaults.
+.SS Updates and extras
+.TP
+.B update \fR[\fB\-\-check\fR]
+Look on GitHub for newer releases of Fan Editor and of every installed extra.
+.B \-\-check
+only reports them; without it each one is downloaded, checked against the SHA-256
+fingerprint GitHub publishes for it, and installed through
+.BR pkexec (1).
+The desktop app does the same check once a day (Settings can turn that off).
+.TP
+.B extras \fR[\fBlist\fR|\fBinstall\fR|\fBuninstall\fR] [\fINAME\fR]
+Add-on apps in their own repositories, such as
+.B key-editor
+(remap keys, type text, run macros). Each is pinned to one release file and its SHA-256
+fingerprint; the installer runs only after the download matches, through
+.BR pkexec (1).
+.SS Help
+.TP
+.B guide
+A quick how-to.
+.TP
+.B completion bash\fR|\fBzsh\fR|\fBfish
+Print a tab-completion script. The installer installs these.
+.SH OPTIONS
+.TP
+.B \-\-no\-color
+Plain output. Colours are also off when output is not a terminal or
+.B NO_COLOR
+is set.
+.TP
+.B \-\-session
+Talk to a development service on the session bus.
+.TP
+.B \-h\fR, \fB\-\-help
+Help for
+.B fanedit
+or for any command.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+Disable colours.
+.TP
+.B FORCE_COLOR
+Keep colours even when output is piped.
+.SH FILES
+.TP
+.I /etc/fan-editor/config.toml
+Profiles and settings, written by the service. Safe to read; edit through
+.B fanedit
+so changes are checked.
+.SH EXIT STATUS
+.B 0
+success,
+.B 1
+the service refused or failed (the message says why),
+.B 2
+a mistake on the command line.
+.SH EXAMPLES
+.nf
+fanedit profile set Gaming
+fanedit fan set cpu 45:0,60:30,75:60,85:90
+fanedit power set \-\-pl1 45 \-\-pl2 65
+fanedit battery 80
+fanedit auto on \-\-ac Gaming \-\-battery Silent
+fanedit service stop asusd
+.fi
+.SH SEE ALSO
+.BR fan\-editor (1),
+.BR faneditord (8),
+.BR systemctl (1)
+.PP
+https://github.com/Zorks00/fan-editor

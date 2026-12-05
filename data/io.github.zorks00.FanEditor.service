@@ -1,0 +1,6 @@
+# Lets D-Bus start faneditord on demand when a client calls it.
+[D-BUS Service]
+Name=io.github.zorks00.FanEditor
+Exec=/bin/false
+User=root
+SystemdService=faneditord.service

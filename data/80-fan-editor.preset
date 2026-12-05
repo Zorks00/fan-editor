@@ -1,0 +1,2 @@
+# Start the Fan Editor service when the package is installed.
+enable faneditord.service

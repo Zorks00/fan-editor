@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Fan Editor</title>
+  <desc id="desc">Fan Editor for ASUS TUF laptops on Linux: fan curves, power limits, battery limit and keyboard lighting. On the right, the app's Balanced fan curve from cool to hot.</desc>
+  <defs>
+    <linearGradient id="heat" x1="676" y1="0" x2="1124" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22B8C7"/><stop offset="0.5" stop-color="#F0A23A"/><stop offset="1" stop-color="#E5484D"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="78" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <mask id="under"><polygon points="713.3,300 713.3,266.7 788.0,255.6 862.7,229.0 900.0,206.8 937.3,184.6 974.7,155.7 1012.0,126.8 1086.7,95.8 1086.7,300" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1200" height="380" rx="24" fill="#16232E"/>
+
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'IBM Plex Sans', Cantarell, 'Noto Sans', sans-serif">
+    <text x="64" y="104" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" font-size="20" letter-spacing="3" fill="#9FB0C0">ASUS TUF · LINUX</text>
+    <text x="64" y="184" font-size="76" font-weight="700" fill="#E8EEF3">Fan Editor</text>
+    <text x="64" y="236" font-size="26" fill="#E8EEF3">Fan curves, power limits, battery limit</text>
+    <text x="64" y="272" font-size="26" fill="#E8EEF3">and keyboard lighting.</text>
+    <text x="64" y="322" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" font-size="20" fill="#9FB0C0">Silent · Balanced · Gaming</text>
+  </g>
+
+  <g id="fan-curve">
+    <line x1="676" y1="300.0" x2="1124" y2="300.0" stroke="#2A3A48" stroke-width="2"/><line x1="676" y1="189.0" x2="1124" y2="189.0" stroke="#2A3A48" stroke-width="2"/><line x1="676" y1="78.0" x2="1124" y2="78.0" stroke="#2A3A48" stroke-width="2"/>
+    <rect x="676" y="78" width="448" height="222" fill="url(#heat)" mask="url(#under)"/>
+    <polyline points="713.3,266.7 788.0,255.6 862.7,229.0 900.0,206.8 937.3,184.6 974.7,155.7 1012.0,126.8 1086.7,95.8" fill="none" stroke="url(#heat)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="907.5" y1="70" x2="907.5" y2="300" stroke="#F0A23A" stroke-width="2" stroke-dasharray="7 7"/>
+    <circle cx="713.3" cy="266.7" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="788.0" cy="255.6" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="862.7" cy="229.0" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="900.0" cy="206.8" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="937.3" cy="184.6" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="974.7" cy="155.7" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="1012.0" cy="126.8" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/><circle cx="1086.7" cy="95.8" r="7" fill="#16232E" stroke="#E8EEF3" stroke-width="3"/>
+    <g font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" font-size="20">
+      <text x="917.5" y="86" fill="#F0A23A">now 66°</text>
+      <text x="676" y="340" fill="#22B8C7">cool</text>
+      <text x="1124" y="340" text-anchor="end" fill="#E5484D">hot</text>
+      <text x="900" y="340" text-anchor="middle" fill="#9FB0C0">temperature → fan speed</text>
+    </g>
+  </g>
+</svg>

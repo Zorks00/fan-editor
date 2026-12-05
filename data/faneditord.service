@@ -1,0 +1,34 @@
+[Unit]
+Description=Fan Editor (fan curves and power limits for ASUS laptops)
+Documentation=https://github.com/Zorks00/fan-editor
+
+[Service]
+Type=dbus
+BusName=io.github.zorks00.FanEditor
+ExecStart=/usr/bin/faneditord
+Restart=on-failure
+RestartSec=2
+
+# Creates /etc/fan-editor and makes it writable despite ProtectSystem=strict.
+ConfigurationDirectory=fan-editor
+
+# Hardening. /sys must stay writable (that's where the fan and power controls live), so
+# ProtectKernelTunables is deliberately not set; /dev must stay visible for nvidia-smi.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

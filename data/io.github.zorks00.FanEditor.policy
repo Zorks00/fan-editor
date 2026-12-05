@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Fan Editor</vendor>
+  <vendor_url>https://github.com/Zorks00/fan-editor</vendor_url>
+
+  <action id="io.github.zorks00.FanEditor.change-settings">
+    <description>Change fan curves, power limits, battery limit and keyboard lighting</description>
+    <message>Authentication is required to change Fan Editor settings</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <!-- The person sitting at the laptop can change settings without a password. -->
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
+  <action id="io.github.zorks00.FanEditor.manage-services">
+    <description>Stop or start other fan-control services (asusd, NoteBook FanControl)</description>
+    <message>Authentication is required to stop or start another system service</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <!-- The person at the laptop can stop or restore asusd / NBFC without a password
+           (only those two services; the daemon refuses any other name). Remote and
+           background sessions still need an administrator. -->
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

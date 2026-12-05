@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Fan Editor
+GenericName=Fan and Power Control
+Comment=Fan curves, CPU/GPU power limits, battery limit and keyboard lighting for ASUS TUF laptops
+Exec=fan-editor
+Icon=io.github.zorks00.FanEditor
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=fan;curve;asus;tuf;power;cpu;gpu;battery;keyboard;rgb;
+StartupWMClass=io.github.zorks00.FanEditor

@@ -1,0 +1,48 @@
+# Arch Linux package for Fan Editor (for the AUR; see packaging/README.md).
+pkgname=fan-editor
+pkgver=0.1.0.dev0
+pkgrel=1
+pkgdesc="Fan curves, power limits, battery limit and keyboard lighting for ASUS TUF laptops"
+arch=('any')
+url="https://github.com/Zorks00/fan-editor"
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('python' 'python-dbus-fast' 'pyside6' 'polkit' 'hicolor-icon-theme')
+install=fan-editor.install
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+# Filled in from the release by `updpkgsums` before uploading to the AUR.
+sha256sums=('SKIP')
+
+build() {
+    cd "$pkgname-$pkgver"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+
+    install -Dm644 data/faneditord.service "$pkgdir/usr/lib/systemd/system/faneditord.service"
+    install -Dm644 data/io.github.zorks00.FanEditor.conf \
+        "$pkgdir/usr/share/dbus-1/system.d/io.github.zorks00.FanEditor.conf"
+    install -Dm644 data/io.github.zorks00.FanEditor.service \
+        "$pkgdir/usr/share/dbus-1/system-services/io.github.zorks00.FanEditor.service"
+    install -Dm644 data/io.github.zorks00.FanEditor.policy \
+        "$pkgdir/usr/share/polkit-1/actions/io.github.zorks00.FanEditor.policy"
+    install -Dm644 data/io.github.zorks00.FanEditor.desktop \
+        "$pkgdir/usr/share/applications/io.github.zorks00.FanEditor.desktop"
+    install -Dm644 src/faneditor/gui/icons/fan-editor.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.zorks00.FanEditor.svg"
+    install -Dm644 data/fanedit.1 "$pkgdir/usr/share/man/man1/fanedit.1"
+    install -Dm644 src/faneditor/gui/fonts/OFL-IBM-Plex.txt \
+        "$pkgdir/usr/share/licenses/$pkgname/OFL-IBM-Plex.txt"
+
+    local site
+    site="$(python -c 'import site; print(site.getsitepackages()[0])')"
+    export PYTHONPATH="$pkgdir$site"
+    install -d "$pkgdir/usr/share/bash-completion/completions" \
+        "$pkgdir/usr/share/zsh/site-functions" "$pkgdir/usr/share/fish/vendor_completions.d"
+    python -m faneditor.cli.main completion bash > "$pkgdir/usr/share/bash-completion/completions/fanedit"
+    python -m faneditor.cli.main completion zsh > "$pkgdir/usr/share/zsh/site-functions/_fanedit"
+    python -m faneditor.cli.main completion fish > "$pkgdir/usr/share/fish/vendor_completions.d/fanedit.fish"
+}

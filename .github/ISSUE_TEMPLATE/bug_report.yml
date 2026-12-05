@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model
+      placeholder: e.g. ASUS TUF Gaming A15 FA507NVR
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and desktop
+      placeholder: e.g. Fedora 45, GNOME
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `fanedit status`
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Service log (optional)
+      description: "`journalctl -u faneditord -b --no-pager | tail -50`"
+      render: text
